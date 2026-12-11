@@ -57,7 +57,7 @@ do_push(RegId, Message0, AuthKey, PushUrl) ->
         {ok, {401, _}} ->
             {error, refresh_token};
         {ok, {StatusCode, Result} = Err} ->
-            ?ERROR_MSG("error sending notification result: ~p~n ~s~n", [StatusCode, Result]),
+            ?DEBUG("error sending notification result: ~p~n ~s~n", [StatusCode, Result]),
             {error, Err};
         Error -> Error
     end.
